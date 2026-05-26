@@ -1,0 +1,180 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to bottom,#02111d,#03396c,#011627);
+    position:relative;
+    color:white;
+}
+
+/* Stars */
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:url('https://www.transparenttextures.com/patterns/stardust.png');
+    animation:moveStars 60s linear infinite;
+    opacity:0.4;
+}
+
+@keyframes moveStars{
+    from{
+        background-position:0 0;
+    }
+    to{
+        background-position:1000px 1000px;
+    }
+}
+
+/* Moon */
+.moon{
+    position:absolute;
+    top:60px;
+    right:120px;
+    width:120px;
+    height:120px;
+    background:#fff8c6;
+    border-radius:50%;
+    box-shadow:0 0 40px #fff8c6;
+}
+
+.moon::after{
+    content:'';
+    position:absolute;
+    top:10px;
+    left:30px;
+    width:120px;
+    height:120px;
+    background:#02111d;
+    border-radius:50%;
+}
+
+/* Card */
+.card{
+    width:90%;
+    max-width:500px;
+    padding:40px;
+    text-align:center;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:25px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 30px rgba(255,255,255,0.1);
+    z-index:2;
+    animation:fadeIn 2s ease;
+}
+
+.card h1{
+    font-size:3rem;
+    margin-bottom:20px;
+    color:#ffd369;
+    animation:glow 2s infinite alternate;
+}
+
+.card p{
+    font-size:1.1rem;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+button{
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    background:#ffd369;
+    color:#000;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px #ffd369;
+}
+
+#message{
+    margin-top:25px;
+    font-size:1.2rem;
+    display:none;
+    animation:fadeIn 1s ease;
+}
+
+/* Lanterns */
+.lantern{
+    position:absolute;
+    width:40px;
+    height:70px;
+    background:gold;
+    border-radius:10px;
+    top:0;
+    animation:swing 3s infinite ease-in-out;
+    box-shadow:0 0 20px gold;
+}
+
+.lantern1{
+    left:15%;
+}
+
+.lantern2{
+    right:15%;
+}
+
+@keyframes swing{
+    0%{
+        transform:rotate(5deg);
+    }
+    50%{
+        transform:rotate(-5deg);
+    }
+    100%{
+        transform:rotate(5deg);
+    }
+}
+
+/* Fade */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Glow */
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px #ffd369;
+    }
+    to{
+        text-shadow:0 0 30px #ffd369;
+    }
+}
+
+/* Mobile */
+@media(max-width:600px){
+
+    .card h1{
+        font-size:2rem;
+    }
+
+    .moon{
+        width:80px;
+        height:80px;
+        right:40px;
+    }
+
+}
